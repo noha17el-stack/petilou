@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyHands</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(180deg, #fff, #fde7f3, #e8e1ff);
+      color: #333;
+    }
+    header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff7bbd;
+    }
+    button {
+      background: #ffb6d9;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #ffa4cf;
+    }
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 40px;
+      color: #6fa8ff;
+    }
+    .card {
+      background: white;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 15px;
+      border: 1px solid #ddd;
+    }
+    footer {
+      background: #f7f7ff;
+      padding: 20px;
+      font-size: 14px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TinyHands</div>
+  <div>
+    <button onclick="setLang('en')">English 💙</button>
+    <button onclick="setLang('fr')">Français 💙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 id="title">TinyHands – Big Care for Little Ones</h1>
+  <p id="subtitle">A warm, happy place connecting families with interview-approved babysitters.</p>
+</section>
+
+<section>
+  <div class="card">
+    <h2 id="choose">What are you looking for?</h2>
+    <button onclick="choose('parent')" id="find">I want to find a nanny</button>
+    <button onclick="choose('sitter')" id="become">I want to be a nanny</button>
+  </div>
+</section>
+
+<section id="formSection" class="hidden">
+  <div class="card">
+    <h2 id="formTitle">Your Information</h2>
+    <input placeholder="Full Name" />
+    <input placeholder="Email" />
+    <input placeholder="Phone Number" />
+    <input placeholder="City" />
+    <select>
+      <option>Availability</option>
+      <option>Weekdays</option>
+      <option>Weekends</option>
+      <option>Evenings</option>
+    </select>
+    <button onclick="submitForm()" id="submit">Send to TinyHands</button>
+  </div>
+</section>
+
+<section id="resultSection" class="hidden">
+  <div class="card">
+    <h2 id="resultText">Payment Info</h2>
+    <p id="payment">You will be paid / pay based on experience and needs.</p>
+    <h3 id="call">We will give you a call 😊</h3>
+  </div>
+</section>
+
+<footer>
+  <p>© TinyHands – Safety, Care, and Happy Families</p>
+</footer>
+
+<script>
+  let currentChoice = '';
+
+  function choose(type) {
+    currentChoice = type;
+    document.getElementById('formSection').classList.remove('hidden');
+  }
+
+  function submitForm() {
+    document.getElementById('formSection').classList.add('hidden');
+    document.getElementById('resultSection').classList.remove('hidden');
+  }
+
+  function setLang(lang) {
+    if (lang === 'fr') {
+      document.getElementById('title').innerText = 'TinyHands – De grandes mains pour de petits soins';
+      document.getElementById('subtitle').innerText = 'Un espace chaleureux reliant les familles à des gardiens approuvés.';
+      document.getElementById('choose').innerText = 'Que recherchez-vous ?';
+      document.getElementById('find').innerText = 'Je cherche une nounou';
+      document.getElementById('become').innerText = 'Je veux être nounou';
+      document.getElementById('formTitle').innerText = 'Vos informations';
+      document.getElementById('submit').innerText = 'Envoyer à TinyHands';
+      document.getElementById('payment').innerText = 'Le paiement dépendra de l’expérience et des besoins.';
+      document.getElementById('call').innerText = 'Nous vous appellerons 😊';
+    } else {
+      location.reload();
+    }
+  }
+</script>
+
+</body>
+</html>
